@@ -9,55 +9,39 @@ struct BrainGamesHubView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Brain Boosters for \(progressStore.profile.selectedGrade.shortName)")
                         .font(.title2.bold())
-                    Text("Fun games designed to sharpen memory, logic, focus, and word skills.")
+                    Text("9 fun games to sharpen memory, math speed, spatial logic, spelling & sequencing.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
                 .padding(.horizontal)
 
                 VStack(spacing: 14) {
-                    NavigationLink {
-                        MemoryMatchGameView()
-                    } label: {
-                        gameRow(
-                            emoji: "🃏",
-                            title: "Memory Match",
-                            subtitle: "Flip cards & train visual memory",
-                            colors: [.purple, .pink]
-                        )
+                    NavigationLink { SpeedMathsRocketGameView() } label: {
+                        gameRow(emoji: "🚀", title: "Speed Maths Rocket", subtitle: "45s timed sums to launch your rocket", colors: [.orange, .pink])
                     }
-
-                    NavigationLink {
-                        PatternGameView()
-                    } label: {
-                        gameRow(
-                            emoji: "🧩",
-                            title: "Pattern Detective",
-                            subtitle: "Spot the next shape or number in sequence",
-                            colors: [.indigo, .blue]
-                        )
+                    NavigationLink { ShapeBuilderGameView() } label: {
+                        gameRow(emoji: "🔷", title: "Shape & Tangram Builder", subtitle: "Build objects with geometric pieces", colors: [.indigo, .purple])
                     }
-
-                    NavigationLink {
-                        WordScrambleGameView()
-                    } label: {
-                        gameRow(
-                            emoji: "🔤",
-                            title: "Word Scramble",
-                            subtitle: "Unscramble letters to build words",
-                            colors: [.orange, .red]
-                        )
+                    NavigationLink { SpellingBeeGameView() } label: {
+                        gameRow(emoji: "🐝", title: "Spelling Bee Audio", subtitle: "Listen to words & spell with letter tiles", colors: [.yellow, .orange])
                     }
-
-                    NavigationLink {
-                        OddOneOutGameView()
-                    } label: {
-                        gameRow(
-                            emoji: "🔍",
-                            title: "Odd One Out",
-                            subtitle: "Sharpen observation & spot what's different",
-                            colors: [.teal, .green]
-                        )
+                    NavigationLink { StorySequencerGameView() } label: {
+                        gameRow(emoji: "📖", title: "Story Sequencer", subtitle: "Order events from start to finish", colors: [.green, .teal])
+                    }
+                    NavigationLink { MathsMazeGameView() } label: {
+                        gameRow(emoji: "🦊", title: "Mental Maths Maze", subtitle: "Follow the number rule to reach the finish", colors: [.blue, .cyan])
+                    }
+                    NavigationLink { MemoryMatchGameView() } label: {
+                        gameRow(emoji: "🃏", title: "Memory Match", subtitle: "Flip cards & train visual memory", colors: [.purple, .pink])
+                    }
+                    NavigationLink { PatternGameView() } label: {
+                        gameRow(emoji: "🧩", title: "Pattern Detective", subtitle: "Spot the next shape or number in sequence", colors: [.indigo, .blue])
+                    }
+                    NavigationLink { WordScrambleGameView() } label: {
+                        gameRow(emoji: "🔤", title: "Word Scramble", subtitle: "Unscramble letters to build words", colors: [.red, .orange])
+                    }
+                    NavigationLink { OddOneOutGameView() } label: {
+                        gameRow(emoji: "🔍", title: "Odd One Out", subtitle: "Sharpen observation & spot what's different", colors: [.teal, .green])
                     }
                 }
                 .padding(.horizontal)

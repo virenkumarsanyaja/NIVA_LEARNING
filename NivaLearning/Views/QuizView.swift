@@ -189,7 +189,7 @@ struct QuizView: View {
             selectedOptionIndex = nil
         } else {
             let stars = max(1, (score * 3) / max(1, questions.count))
-            progressStore.awardStars(stars, for: category)
+            progressStore.recordSession(category: category, correct: score, total: questions.count, starsEarned: stars)
             isFinished = true
         }
     }

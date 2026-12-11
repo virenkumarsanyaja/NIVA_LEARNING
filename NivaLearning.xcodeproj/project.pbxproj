@@ -22,12 +22,18 @@
 		2F5D66C0CC956E701006C977 /* CelebrationOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9943AFCEC8CA4AD59898E4C /* CelebrationOverlay.swift */; };
 		CCE5FDDF8F68121C6E9AE7DF /* GradePickerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD15807572CD0E8CB096AA3 /* GradePickerBar.swift */; };
 		B195422E7801133ACB4B822F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 957B2BF47E2F0D29D0AA5F80 /* ContentView.swift */; };
+		AA81C1072BBB15221377026F /* MathsMazeGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F712DAE707D2BEB96A31F1C /* MathsMazeGameView.swift */; };
 		74E5B88A6238D34FEE7D5811 /* MemoryMatchGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DDFEAF47100C2BD2DBEBE49 /* MemoryMatchGameView.swift */; };
 		7778A6D765B8CC40E03898C2 /* OddOneOutGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F55A35E84BE07712BB37AA9 /* OddOneOutGameView.swift */; };
 		74F4723514219B5831F5274A /* PatternGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C576D0594E10388D8DAFE1D /* PatternGameView.swift */; };
+		B8BF8A423C836F74AF57E15C /* ShapeBuilderGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C4F2D031353F76D6AF1D511 /* ShapeBuilderGameView.swift */; };
+		4CAF106B9E0C2E948C32272C /* SpeedMathsRocketGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963529AF2DB1B1CDE51B02DA /* SpeedMathsRocketGameView.swift */; };
+		D30965023CD3E84C6E896996 /* SpellingBeeGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC825FDFB79B60173093EBE /* SpellingBeeGameView.swift */; };
+		98E562957A363548B6DCD8A0 /* StorySequencerGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48C83CC2B623323CC5E4EAA4 /* StorySequencerGameView.swift */; };
 		B59C6895129FCF922A5D3523 /* WordScrambleGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 018C6E53615998A9003E80B8 /* WordScrambleGameView.swift */; };
 		FD2AAA1A0752847D32CF89A9 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D51AFF41F33F939CCAF5B50 /* HomeView.swift */; };
 		FDC045800F7F9EC500111B5D /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A287EDA27AC2E99FEA0733F /* OnboardingView.swift */; };
+		5DFB4D0DC79044BB67144C46 /* ParentReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC9930A42951AE2B39E027D6 /* ParentReportView.swift */; };
 		3C88C22D838122CF05B9193B /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FFA8D6B2AC08D9ADDA5F36F /* QuizView.swift */; };
 /* End PBXBuildFile section */
 
@@ -48,12 +54,18 @@
 		F9943AFCEC8CA4AD59898E4C /* CelebrationOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CelebrationOverlay.swift"; sourceTree = "<group>"; };
 		BBD15807572CD0E8CB096AA3 /* GradePickerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GradePickerBar.swift"; sourceTree = "<group>"; };
 		957B2BF47E2F0D29D0AA5F80 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView.swift"; sourceTree = "<group>"; };
+		5F712DAE707D2BEB96A31F1C /* MathsMazeGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MathsMazeGameView.swift"; sourceTree = "<group>"; };
 		3DDFEAF47100C2BD2DBEBE49 /* MemoryMatchGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MemoryMatchGameView.swift"; sourceTree = "<group>"; };
 		6F55A35E84BE07712BB37AA9 /* OddOneOutGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OddOneOutGameView.swift"; sourceTree = "<group>"; };
 		8C576D0594E10388D8DAFE1D /* PatternGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PatternGameView.swift"; sourceTree = "<group>"; };
+		3C4F2D031353F76D6AF1D511 /* ShapeBuilderGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShapeBuilderGameView.swift"; sourceTree = "<group>"; };
+		963529AF2DB1B1CDE51B02DA /* SpeedMathsRocketGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpeedMathsRocketGameView.swift"; sourceTree = "<group>"; };
+		7DC825FDFB79B60173093EBE /* SpellingBeeGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpellingBeeGameView.swift"; sourceTree = "<group>"; };
+		48C83CC2B623323CC5E4EAA4 /* StorySequencerGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StorySequencerGameView.swift"; sourceTree = "<group>"; };
 		018C6E53615998A9003E80B8 /* WordScrambleGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WordScrambleGameView.swift"; sourceTree = "<group>"; };
 		8D51AFF41F33F939CCAF5B50 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HomeView.swift"; sourceTree = "<group>"; };
 		5A287EDA27AC2E99FEA0733F /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OnboardingView.swift"; sourceTree = "<group>"; };
+		CC9930A42951AE2B39E027D6 /* ParentReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParentReportView.swift"; sourceTree = "<group>"; };
 		2FFA8D6B2AC08D9ADDA5F36F /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "QuizView.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -127,6 +139,7 @@
 				957B2BF47E2F0D29D0AA5F80 /* ContentView.swift */,
 				8D51AFF41F33F939CCAF5B50 /* HomeView.swift */,
 				5A287EDA27AC2E99FEA0733F /* OnboardingView.swift */,
+				CC9930A42951AE2B39E027D6 /* ParentReportView.swift */,
 				2FFA8D6B2AC08D9ADDA5F36F /* QuizView.swift */,
 			);
 			path = "Views";
@@ -145,9 +158,14 @@
 		1C1AF91A93D9E70BAB9ABB1F /* Games */ = {
 			isa = PBXGroup;
 			children = (
+				5F712DAE707D2BEB96A31F1C /* MathsMazeGameView.swift */,
 				3DDFEAF47100C2BD2DBEBE49 /* MemoryMatchGameView.swift */,
 				6F55A35E84BE07712BB37AA9 /* OddOneOutGameView.swift */,
 				8C576D0594E10388D8DAFE1D /* PatternGameView.swift */,
+				3C4F2D031353F76D6AF1D511 /* ShapeBuilderGameView.swift */,
+				963529AF2DB1B1CDE51B02DA /* SpeedMathsRocketGameView.swift */,
+				7DC825FDFB79B60173093EBE /* SpellingBeeGameView.swift */,
+				48C83CC2B623323CC5E4EAA4 /* StorySequencerGameView.swift */,
 				018C6E53615998A9003E80B8 /* WordScrambleGameView.swift */,
 			);
 			path = "Games";
@@ -231,12 +249,18 @@
 				2F5D66C0CC956E701006C977 /* CelebrationOverlay.swift in Sources */,
 				CCE5FDDF8F68121C6E9AE7DF /* GradePickerBar.swift in Sources */,
 				B195422E7801133ACB4B822F /* ContentView.swift in Sources */,
+				AA81C1072BBB15221377026F /* MathsMazeGameView.swift in Sources */,
 				74E5B88A6238D34FEE7D5811 /* MemoryMatchGameView.swift in Sources */,
 				7778A6D765B8CC40E03898C2 /* OddOneOutGameView.swift in Sources */,
 				74F4723514219B5831F5274A /* PatternGameView.swift in Sources */,
+				B8BF8A423C836F74AF57E15C /* ShapeBuilderGameView.swift in Sources */,
+				4CAF106B9E0C2E948C32272C /* SpeedMathsRocketGameView.swift in Sources */,
+				D30965023CD3E84C6E896996 /* SpellingBeeGameView.swift in Sources */,
+				98E562957A363548B6DCD8A0 /* StorySequencerGameView.swift in Sources */,
 				B59C6895129FCF922A5D3523 /* WordScrambleGameView.swift in Sources */,
 				FD2AAA1A0752847D32CF89A9 /* HomeView.swift in Sources */,
 				FDC045800F7F9EC500111B5D /* OnboardingView.swift in Sources */,
+				5DFB4D0DC79044BB67144C46 /* ParentReportView.swift in Sources */,
 				3C88C22D838122CF05B9193B /* QuizView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

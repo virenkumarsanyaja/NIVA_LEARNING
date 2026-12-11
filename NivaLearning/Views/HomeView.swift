@@ -287,6 +287,13 @@ private struct ProfileSettingsSheet: View {
                         }
 
                         Toggle("Lock Class Switching on Home", isOn: $store.profile.parentalLockEnabled)
+
+                        NavigationLink {
+                            ParentReportView()
+                        } label: {
+                            Label("View Parent Progress Report", systemImage: "chart.bar.doc.horizontal")
+                                .font(.subheadline.bold())
+                        }
                     } else {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("Parent Check: What is 7 × 6?")
