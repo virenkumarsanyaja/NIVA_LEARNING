@@ -1,31 +1,48 @@
 import Foundation
 
 enum QuestionBank {
-    static func questions(for category: LearningCategory, grade: GradeLevel, count: Int = 8) -> [QuizQuestion] {
+    static func questions(
+        for category: LearningCategory,
+        grade: GradeLevel,
+        complexityTier: Int = 1,
+        count: Int = 8
+    ) -> [QuizQuestion] {
+        let tier = min(max(complexityTier, 1), 3)
+        let nextGrade = GradeLevel(rawValue: min(grade.rawValue + 1, GradeLevel.class5.rawValue)) ?? grade
+
         switch category {
         case .maths:
             let curated = curatedMaths(for: grade)
-            let generated = generateMathsQuestions(for: grade, count: max(count, 6))
-            return Array((curated + generated).shuffled().prefix(count))
+            let stretch = tier >= 2 && nextGrade != grade ? Array(curatedMaths(for: nextGrade).shuffled().prefix(tier - 1)) : []
+            let generated = generateMathsQuestions(for: grade, tier: tier, count: max(count, 6))
+            return Array((curated + stretch + generated).shuffled().prefix(count))
+
         case .english:
-            return Array(curatedEnglish(for: grade).shuffled().prefix(count))
+            let base = curatedEnglish(for: grade)
+            let stretch = tier >= 2 && nextGrade != grade ? Array(curatedEnglish(for: nextGrade).shuffled().prefix(tier)) : []
+            return Array((base + stretch).shuffled().prefix(count))
+
         case .evs:
-            return Array(curatedEVS(for: grade).shuffled().prefix(count))
+            let base = curatedEVS(for: grade)
+            let stretch = tier >= 2 && nextGrade != grade ? Array(curatedEVS(for: nextGrade).shuffled().prefix(tier)) : []
+            return Array((base + stretch).shuffled().prefix(count))
+
         case .funGames:
             return []
         }
     }
 
-    // MARK: - Dynamic Maths Generator (Fresh Every Round)
+    // MARK: - Dynamic Maths Generator (Scales with Grade + Complexity Tier)
 
-    private static func generateMathsQuestions(for grade: GradeLevel, count: Int) -> [QuizQuestion] {
+    private static func generateMathsQuestions(for grade: GradeLevel, tier: Int, count: Int) -> [QuizQuestion] {
         var result: [QuizQuestion] = []
         let emojis = ["🍎", "⭐️", "🦋", "🎈", "🍓", "🐥"]
 
         for _ in 0..<count {
             switch grade {
             case .kg:
-                let n = Int.random(in: 2...9)
+                let maxCount = tier == 1 ? 6 : (tier == 2 ? 9 : 12)
+                let n = Int.random(in: 2...maxCount)
                 let item = emojis.randomElement() ?? "🍎"
                 let visual = String(repeating: item + " ", count: n).trimmingCharacters(in: .whitespaces)
                 result.append(makeNumericQuestion(
@@ -33,20 +50,21 @@ enum QuestionBank {
                     prompt: "Count the items! How many are there?",
                     visualCue: visual,
                     answer: n,
-                    range: 1...10,
+                    range: 1...(maxCount + 2),
                     explanation: "Let's count together: there are \(n) \(item)!"
                 ))
 
             case .class1:
-                let a = Int.random(in: 2...9)
-                let b = Int.random(in: 1...9)
+                let maxVal = tier == 1 ? 7 : (tier == 2 ? 12 : 18)
+                let a = Int.random(in: 2...maxVal)
+                let b = Int.random(in: 1...maxVal)
                 if Bool.random() {
                     result.append(makeNumericQuestion(
                         grade: .class1,
                         prompt: "What is \(a) + \(b)?",
                         visualCue: "🧮",
                         answer: a + b,
-                        range: 2...20,
+                        range: 2...(maxVal * 2 + 2),
                         explanation: "\(a) plus \(b) equals \(a + b)."
                     ))
                 } else {
@@ -57,38 +75,41 @@ enum QuestionBank {
                         prompt: "What is \(big) - \(small)?",
                         visualCue: "➖",
                         answer: big - small,
-                        range: 0...15,
+                        range: 0...(maxVal + 4),
                         explanation: "Take \(small) away from \(big) and you get \(big - small)."
                     ))
                 }
 
             case .class2:
+                let upper = tier == 1 ? 35 : (tier == 2 ? 60 : 85)
                 if Bool.random() {
-                    let a = Int.random(in: 12...48)
-                    let b = Int.random(in: 11...39)
+                    let a = Int.random(in: 12...upper)
+                    let b = Int.random(in: 11...upper)
                     result.append(makeNumericQuestion(
                         grade: .class2,
                         prompt: "Add: \(a) + \(b) = ?",
                         visualCue: "➕",
                         answer: a + b,
-                        range: 20...95,
+                        range: 20...(upper * 2 + 10),
                         explanation: "\(a) + \(b) = \(a + b)."
                     ))
                 } else {
-                    let a = Int.random(in: 2...5)
+                    let maxFactor = tier == 1 ? 4 : (tier == 2 ? 6 : 8)
+                    let a = Int.random(in: 2...maxFactor)
                     let b = Int.random(in: 2...9)
                     result.append(makeNumericQuestion(
                         grade: .class2,
                         prompt: "Multiply: \(a) × \(b) = ?",
                         visualCue: "✖️",
                         answer: a * b,
-                        range: 4...50,
+                        range: 4...(maxFactor * 10),
                         explanation: "\(a) groups of \(b) make \(a * b)."
                     ))
                 }
 
             case .class3:
-                let a = Int.random(in: 4...12)
+                let maxTable = tier == 1 ? 8 : (tier == 2 ? 12 : 15)
+                let a = Int.random(in: 3...maxTable)
                 let b = Int.random(in: 3...12)
                 if Bool.random() {
                     result.append(makeNumericQuestion(
@@ -96,7 +117,7 @@ enum QuestionBank {
                         prompt: "What is \(a) × \(b)?",
                         visualCue: "✖️",
                         answer: a * b,
-                        range: 10...144,
+                        range: 9...(maxTable * 12 + 5),
                         explanation: "\(a) times \(b) is \(a * b)."
                     ))
                 } else {
@@ -106,26 +127,27 @@ enum QuestionBank {
                         prompt: "Divide: \(product) ÷ \(a) = ?",
                         visualCue: "➗",
                         answer: b,
-                        range: 2...15,
+                        range: 2...16,
                         explanation: "Since \(a) × \(b) = \(product), \(product) ÷ \(a) = \(b)."
                     ))
                 }
 
             case .class4:
-                let a = Int.random(in: 15...45)
-                let b = Int.random(in: 3...9)
+                let maxA = tier == 1 ? 30 : (tier == 2 ? 55 : 85)
+                let a = Int.random(in: 12...maxA)
+                let b = Int.random(in: 3...(tier + 6))
                 result.append(makeNumericQuestion(
                     grade: .class4,
                     prompt: "Calculate: \(a) × \(b) = ?",
                     visualCue: "📐",
                     answer: a * b,
-                    range: 40...420,
+                    range: 36...(maxA * 10),
                     explanation: "Multiply \(a) by \(b) to get \(a * b)."
                 ))
 
             case .class5:
-                let baseChoices = [20, 40, 50, 60, 80, 100, 120, 200]
-                let pctChoices = [10, 25, 50]
+                let baseChoices = tier == 1 ? [20, 40, 60, 80, 100] : [50, 80, 120, 160, 200, 240]
+                let pctChoices = tier == 1 ? [10, 25, 50] : [15, 20, 25, 50, 75]
                 let base = baseChoices.randomElement() ?? 100
                 let pct = pctChoices.randomElement() ?? 25
                 let ans = (base * pct) / 100
@@ -134,7 +156,7 @@ enum QuestionBank {
                     prompt: "What is \(pct)% of \(base)?",
                     visualCue: "💯",
                     answer: ans,
-                    range: 2...150,
+                    range: 2...200,
                     explanation: "\(pct)% of \(base) is (\(pct) × \(base)) ÷ 100 = \(ans)."
                 ))
             }
@@ -154,7 +176,7 @@ enum QuestionBank {
         var attempts = 0
         while optionSet.count < 4 && attempts < 40 {
             attempts += 1
-            let delta = Int.random(in: -5...5)
+            let delta = Int.random(in: -6...6)
             let candidate = answer + delta
             if candidate >= range.lowerBound && candidate <= range.upperBound && candidate != answer {
                 optionSet.insert(candidate)
@@ -163,14 +185,14 @@ enum QuestionBank {
         while optionSet.count < 4 {
             optionSet.insert(Int.random(in: range))
         }
-        let sortedOrShuffled = Array(optionSet).shuffled()
-        let correctIndex = sortedOrShuffled.firstIndex(of: answer) ?? 0
+        let shuffled = Array(optionSet).shuffled()
+        let correctIndex = shuffled.firstIndex(of: answer) ?? 0
         return QuizQuestion(
             category: .maths,
             grade: grade,
             prompt: prompt,
             visualCue: visualCue,
-            options: sortedOrShuffled.map { "\($0)" },
+            options: shuffled.map { "\($0)" },
             correctIndex: correctIndex,
             explanation: explanation
         )

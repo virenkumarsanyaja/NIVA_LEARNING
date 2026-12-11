@@ -11,6 +11,10 @@ struct QuizView: View {
     @State private var score = 0
     @State private var isFinished = false
 
+    private var activeTier: Int {
+        progressStore.complexityTier(for: category)
+    }
+
     var body: some View {
         ZStack {
             Color(.systemGroupedBackground).ignoresSafeArea()
@@ -21,7 +25,7 @@ struct QuizView: View {
                 VStack(spacing: 18) {
                     // Progress & Score Header
                     HStack {
-                        Text("\(progressStore.profile.selectedGrade.shortName) • \(category.rawValue)")
+                        Text("\(progressStore.profile.selectedGrade.shortName) • Age \(progressStore.profile.age) • Lv \(activeTier)")
                             .font(.subheadline.bold())
                             .foregroundStyle(.secondary)
                         Spacer()
@@ -191,7 +195,12 @@ struct QuizView: View {
     }
 
     private func loadSession() {
-        questions = QuestionBank.questions(for: category, grade: progressStore.profile.selectedGrade, count: 6)
+        questions = QuestionBank.questions(
+            for: category,
+            grade: progressStore.profile.selectedGrade,
+            complexityTier: activeTier,
+            count: 6
+        )
         currentIndex = 0
         selectedOptionIndex = nil
         score = 0

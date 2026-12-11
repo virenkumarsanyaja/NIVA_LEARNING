@@ -30,7 +30,7 @@ struct HomeView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Hi, \(store.profile.name)!")
                                 .font(.title2.bold())
-                            Text(store.profile.selectedGrade.badgeTitle)
+                            Text("\(store.profile.selectedGrade.shortName) • Age \(store.profile.age)")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -50,15 +50,34 @@ struct HomeView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
 
-                    // Grade Switcher
+                    // Grade Switcher or Parental Lock Banner
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Choose Class")
-                            .font(.subheadline.bold())
-                            .foregroundStyle(.secondary)
+                        if store.profile.parentalLockEnabled {
+                            HStack(spacing: 8) {
+                                Image(systemName: "lock.fill")
+                                    .foregroundStyle(.orange)
+                                Text("Class set to \(store.profile.selectedGrade.shortName) for Age \(store.profile.age)")
+                                    .font(.subheadline.bold())
+                                Spacer()
+                                Button("Parent") {
+                                    showingProfileSheet = true
+                                }
+                                .font(.caption.bold())
+                                .buttonStyle(.glass)
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .glassEffect(.regular.tint(.orange), in: .capsule)
                             .padding(.horizontal, 20)
+                        } else {
+                            Text("Choose Class")
+                                .font(.subheadline.bold())
+                                .foregroundStyle(.secondary)
+                                .padding(.horizontal, 20)
 
-                        GradePickerBar(selectedGrade: $store.profile.selectedGrade) { _ in
-                            HapticsManager.impact(.light, enabled: store.profile.hapticsEnabled)
+                            GradePickerBar(selectedGrade: $store.profile.selectedGrade) { _ in
+                                HapticsManager.impact(.light, enabled: store.profile.hapticsEnabled)
+                            }
                         }
                     }
 
@@ -75,7 +94,8 @@ struct HomeView: View {
                                 } label: {
                                     CategoryCardLabel(
                                         category: category,
-                                        starsEarned: store.stars(for: category)
+                                        starsEarned: store.stars(for: category),
+                                        complexityLevel: store.complexityTier(for: category)
                                     )
                                 }
                                 .buttonStyle(.plain)
@@ -94,7 +114,7 @@ struct HomeView: View {
                                 .font(.caption.bold())
                                 .foregroundStyle(.secondary)
                         }
-                        Text("Try 1 Maths quiz and 1 Brain Game every day to level up your memory and focus!")
+                        Text("Questions automatically grow in complexity as you earn stars and grow older!")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -141,6 +161,7 @@ struct HomeView: View {
 private struct CategoryCardLabel: View {
     let category: LearningCategory
     let starsEarned: Int
+    let complexityLevel: Int
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -153,18 +174,24 @@ private struct CategoryCardLabel: View {
 
                 Spacer()
 
-                HStack(spacing: 4) {
-                    Image(systemName: "star.fill")
-                        .foregroundStyle(.yellow)
-                        .font(.caption.bold())
-                    Text("\(starsEarned)")
-                        .font(.subheadline.bold())
-                        .foregroundStyle(.white)
+                VStack(alignment: .trailing, spacing: 4) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "star.fill")
+                            .foregroundStyle(.yellow)
+                            .font(.caption.bold())
+                        Text("\(starsEarned)")
+                            .font(.subheadline.bold())
+                            .foregroundStyle(.white)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Color.black.opacity(0.18))
+                    .clipShape(Capsule())
+
+                    Text("Lv \(complexityLevel)")
+                        .font(.caption2.bold())
+                        .foregroundStyle(.white.opacity(0.9))
                 }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(Color.black.opacity(0.18))
-                .clipShape(Capsule())
             }
 
             Spacer(minLength: 6)
@@ -195,6 +222,10 @@ private struct CategoryCardLabel: View {
 private struct ProfileSettingsSheet: View {
     @Environment(ProgressStore.self) private var progressStore
     @Environment(\.dismiss) private var dismiss
+
+    @State private var isParentUnlocked = false
+    @State private var parentAnswer = ""
+    @State private var showParentGateError = false
     @State private var showResetAlert = false
 
     var body: some View {
@@ -226,12 +257,66 @@ private struct ProfileSettingsSheet: View {
                         }
                         .padding(.vertical, 4)
                     }
+                }
 
-                    Picker("Class", selection: $store.profile.selectedGrade) {
-                        ForEach(GradeLevel.allCases) { grade in
-                            Text(grade.badgeTitle).tag(grade)
+                Section {
+                    if isParentUnlocked {
+                        Picker("Child's Age", selection: Binding(
+                            get: { store.profile.age },
+                            set: { store.updateAge($0) }
+                        )) {
+                            ForEach(StudentProfile.supportedAges, id: \.self) { age in
+                                Text("\(age) years (\(GradeLevel.recommended(forAge: age).shortName))")
+                                    .tag(age)
+                            }
                         }
+
+                        Toggle("Auto-Select Class by Age", isOn: $store.profile.autoClassFromAge)
+                            .onChange(of: store.profile.autoClassFromAge) { _, auto in
+                                if auto {
+                                    store.profile.selectedGrade = GradeLevel.recommended(forAge: store.profile.age)
+                                }
+                            }
+
+                        if !store.profile.autoClassFromAge {
+                            Picker("Manual Class", selection: $store.profile.selectedGrade) {
+                                ForEach(GradeLevel.allCases) { grade in
+                                    Text(grade.badgeTitle).tag(grade)
+                                }
+                            }
+                        }
+
+                        Toggle("Lock Class Switching on Home", isOn: $store.profile.parentalLockEnabled)
+                    } else {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text("Parent Check: What is 7 × 6?")
+                                .font(.subheadline.bold())
+                            HStack {
+                                TextField("Answer", text: $parentAnswer)
+                                    .keyboardType(.numberPad)
+                                    .textFieldStyle(.roundedBorder)
+                                Button("Unlock") {
+                                    if parentAnswer.trimmingCharacters(in: .whitespaces) == "42" {
+                                        isParentUnlocked = true
+                                        showParentGateError = false
+                                    } else {
+                                        showParentGateError = true
+                                    }
+                                }
+                                .buttonStyle(.borderedProminent)
+                            }
+                            if showParentGateError {
+                                Text("Incorrect answer. Try 7 × 6 again.")
+                                    .font(.caption)
+                                    .foregroundStyle(.red)
+                            }
+                        }
+                        .padding(.vertical, 4)
                     }
+                } header: {
+                    Text("Parental Controls")
+                } footer: {
+                    Text("Setting your child's age automatically opens their matching class (KG for 4–5 yrs, Class 1 for 6 yrs, Class 2 for 7 yrs, etc.) and scales subject difficulty.")
                 }
 
                 Section("Preferences") {
@@ -239,21 +324,25 @@ private struct ProfileSettingsSheet: View {
                     Toggle("Haptic Feedback", isOn: $store.profile.hapticsEnabled)
                 }
 
-                Section("Progress") {
+                Section("Progress & Subject Levels") {
                     HStack {
                         Text("Total Stars")
                         Spacer()
                         Text("\(store.totalStars) ⭐️")
                             .foregroundStyle(.secondary)
                     }
-                    HStack {
-                        Text("Sessions Completed")
-                        Spacer()
-                        Text("\(store.sessionsCompleted)")
-                            .foregroundStyle(.secondary)
+                    ForEach(LearningCategory.allCases) { cat in
+                        HStack {
+                            Text("\(cat.emoji) \(cat.rawValue)")
+                            Spacer()
+                            Text("Lv \(store.complexityTier(for: cat)) • \(store.stars(for: cat)) ⭐️")
+                                .foregroundStyle(.secondary)
+                        }
                     }
-                    Button("Reset All Progress", role: .destructive) {
-                        showResetAlert = true
+                    if isParentUnlocked {
+                        Button("Reset All Progress", role: .destructive) {
+                            showResetAlert = true
+                        }
                     }
                 }
             }

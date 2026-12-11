@@ -46,6 +46,25 @@ final class ProgressStore {
         } else {
             self.categoryStars = [:]
         }
+
+        if profile.autoClassFromAge {
+            profile.selectedGrade = GradeLevel.recommended(forAge: profile.age)
+        }
+    }
+
+    func updateAge(_ newAge: Int) {
+        profile.age = newAge
+        if profile.autoClassFromAge {
+            profile.selectedGrade = GradeLevel.recommended(forAge: newAge)
+        }
+    }
+
+    /// Auto-increments complexity (Tier 1...3) based on age, class, and earned stars in that subject.
+    func complexityTier(for category: LearningCategory) -> Int {
+        let earned = stars(for: category)
+        let ageBoost = profile.age >= 11 ? 1 : 0
+        let progressBoost = earned >= 15 ? 2 : (earned >= 6 ? 1 : 0)
+        return min(3, 1 + max(ageBoost, progressBoost))
     }
 
     func awardStars(_ count: Int, for category: LearningCategory) {

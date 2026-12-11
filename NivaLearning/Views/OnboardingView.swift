@@ -4,6 +4,7 @@ struct OnboardingView: View {
     @Environment(ProgressStore.self) private var progressStore
     @State private var name: String = ""
     @State private var selectedAvatar: String = "🦁"
+    @State private var selectedAge: Int = 5
     @State private var selectedGrade: GradeLevel = .kg
 
     var body: some View {
@@ -61,7 +62,28 @@ struct OnboardingView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Select your class")
+                        HStack {
+                            Text("Child's Age")
+                                .font(.headline)
+                            Spacer()
+                            Text("Auto-sets \(GradeLevel.recommended(forAge: selectedAge).shortName)")
+                                .font(.caption.bold())
+                                .foregroundStyle(.orange)
+                        }
+
+                        Picker("Child's Age", selection: $selectedAge) {
+                            ForEach(StudentProfile.supportedAges, id: \.self) { age in
+                                Text("\(age) yrs").tag(age)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .onChange(of: selectedAge) { _, newAge in
+                            selectedGrade = GradeLevel.recommended(forAge: newAge)
+                        }
+                    }
+
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Starting Class")
                             .font(.headline)
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                             ForEach(GradeLevel.allCases) { grade in
@@ -93,6 +115,7 @@ struct OnboardingView: View {
                         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
                         progressStore.profile.name = trimmed.isEmpty ? "Little Explorer" : trimmed
                         progressStore.profile.avatarEmoji = selectedAvatar
+                        progressStore.profile.age = selectedAge
                         progressStore.profile.selectedGrade = selectedGrade
                         progressStore.hasCompletedOnboarding = true
                     } label: {
