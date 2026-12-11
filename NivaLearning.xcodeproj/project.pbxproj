@@ -22,6 +22,7 @@
 		2F5D66C0CC956E701006C977 /* CelebrationOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9943AFCEC8CA4AD59898E4C /* CelebrationOverlay.swift */; };
 		CCE5FDDF8F68121C6E9AE7DF /* GradePickerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD15807572CD0E8CB096AA3 /* GradePickerBar.swift */; };
 		B195422E7801133ACB4B822F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 957B2BF47E2F0D29D0AA5F80 /* ContentView.swift */; };
+		9333D791C396A98AB37136A0 /* LegoBuilderGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9FC2CA17DDB19A807BCD7F0 /* LegoBuilderGameView.swift */; };
 		AA81C1072BBB15221377026F /* MathsMazeGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F712DAE707D2BEB96A31F1C /* MathsMazeGameView.swift */; };
 		74E5B88A6238D34FEE7D5811 /* MemoryMatchGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DDFEAF47100C2BD2DBEBE49 /* MemoryMatchGameView.swift */; };
 		7778A6D765B8CC40E03898C2 /* OddOneOutGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F55A35E84BE07712BB37AA9 /* OddOneOutGameView.swift */; };
@@ -54,6 +55,7 @@
 		F9943AFCEC8CA4AD59898E4C /* CelebrationOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CelebrationOverlay.swift"; sourceTree = "<group>"; };
 		BBD15807572CD0E8CB096AA3 /* GradePickerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GradePickerBar.swift"; sourceTree = "<group>"; };
 		957B2BF47E2F0D29D0AA5F80 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView.swift"; sourceTree = "<group>"; };
+		E9FC2CA17DDB19A807BCD7F0 /* LegoBuilderGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LegoBuilderGameView.swift"; sourceTree = "<group>"; };
 		5F712DAE707D2BEB96A31F1C /* MathsMazeGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MathsMazeGameView.swift"; sourceTree = "<group>"; };
 		3DDFEAF47100C2BD2DBEBE49 /* MemoryMatchGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MemoryMatchGameView.swift"; sourceTree = "<group>"; };
 		6F55A35E84BE07712BB37AA9 /* OddOneOutGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OddOneOutGameView.swift"; sourceTree = "<group>"; };
@@ -158,6 +160,7 @@
 		1C1AF91A93D9E70BAB9ABB1F /* Games */ = {
 			isa = PBXGroup;
 			children = (
+				E9FC2CA17DDB19A807BCD7F0 /* LegoBuilderGameView.swift */,
 				5F712DAE707D2BEB96A31F1C /* MathsMazeGameView.swift */,
 				3DDFEAF47100C2BD2DBEBE49 /* MemoryMatchGameView.swift */,
 				6F55A35E84BE07712BB37AA9 /* OddOneOutGameView.swift */,
@@ -249,6 +252,7 @@
 				2F5D66C0CC956E701006C977 /* CelebrationOverlay.swift in Sources */,
 				CCE5FDDF8F68121C6E9AE7DF /* GradePickerBar.swift in Sources */,
 				B195422E7801133ACB4B822F /* ContentView.swift in Sources */,
+				9333D791C396A98AB37136A0 /* LegoBuilderGameView.swift in Sources */,
 				AA81C1072BBB15221377026F /* MathsMazeGameView.swift in Sources */,
 				74E5B88A6238D34FEE7D5811 /* MemoryMatchGameView.swift in Sources */,
 				7778A6D765B8CC40E03898C2 /* OddOneOutGameView.swift in Sources */,

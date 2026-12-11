@@ -14,7 +14,7 @@ enum QuestionBank {
         case .maths:
             let curated = curatedMaths(for: grade)
             let stretch = tier >= 2 && nextGrade != grade ? Array(curatedMaths(for: nextGrade).shuffled().prefix(tier - 1)) : []
-            let generated = generateMathsQuestions(for: grade, tier: tier, count: max(count, 6))
+            let generated = generateMathsQuestions(for: grade, tier: tier, count: max(count, 8))
             return Array((curated + stretch + generated).shuffled().prefix(count))
 
         case .english:
@@ -32,13 +32,19 @@ enum QuestionBank {
         }
     }
 
-    // MARK: - Dynamic Maths Generator (Scales with Grade + Complexity Tier)
+    // MARK: - Dynamic Maths Generator (Includes Before/After Numbers + Arithmetic)
 
     private static func generateMathsQuestions(for grade: GradeLevel, tier: Int, count: Int) -> [QuizQuestion] {
         var result: [QuizQuestion] = []
         let emojis = ["🍎", "⭐️", "🦋", "🎈", "🍓", "🐥"]
 
-        for _ in 0..<count {
+        for i in 0..<count {
+            // Include Before & After number questions regularly for KG–Class 3 (and scaled up for 4–5)
+            if i % 3 == 0 {
+                result.append(makeBeforeAfterQuestion(for: grade, tier: tier))
+                continue
+            }
+
             switch grade {
             case .kg:
                 let maxCount = tier == 1 ? 6 : (tier == 2 ? 9 : 12)
@@ -164,6 +170,44 @@ enum QuestionBank {
         return result
     }
 
+    private static func makeBeforeAfterQuestion(for grade: GradeLevel, tier: Int) -> QuizQuestion {
+        let range: ClosedRange<Int>
+        switch grade {
+        case .kg:
+            range = 2...(tier == 1 ? 10 : 20)
+        case .class1:
+            range = 10...(tier == 1 ? 40 : 95)
+        case .class2:
+            range = 50...(tier == 1 ? 150 : 500)
+        case .class3:
+            range = 100...999
+        case .class4:
+            range = 1000...5000
+        case .class5:
+            range = 10000...50000
+        }
+
+        let target = Int.random(in: range)
+        let isAfter = Bool.random()
+        let answer = isAfter ? target + 1 : target - 1
+        let prompt = isAfter
+            ? "What number comes right AFTER \(target)?"
+            : "What number comes right BEFORE \(target)?"
+        let visual = isAfter ? "\(target) ➡️ ❓" : "❓ ⬅️ \(target)"
+        let explanation = isAfter
+            ? "Adding 1 to \(target) gives the after number: \(answer)."
+            : "Subtracting 1 from \(target) gives the before number: \(answer)."
+
+        return makeNumericQuestion(
+            grade: grade,
+            prompt: prompt,
+            visualCue: visual,
+            answer: answer,
+            range: max(0, range.lowerBound - 5)...(range.upperBound + 5),
+            explanation: explanation
+        )
+    }
+
     private static func makeNumericQuestion(
         grade: GradeLevel,
         prompt: String,
@@ -204,19 +248,20 @@ enum QuestionBank {
         switch grade {
         case .kg:
             return [
-                QuizQuestion(category: .maths, grade: .kg, prompt: "Which number comes right after 5?", visualCue: "1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ ❓", options: ["4", "6", "7", "3"], correctIndex: 1, explanation: "Counting up: 4, 5, 6!"),
-                QuizQuestion(category: .maths, grade: .kg, prompt: "Which shape has 3 sides?", visualCue: "🔺", options: ["Circle", "Square", "Triangle", "Star"], correctIndex: 2, explanation: "A triangle always has 3 sides and 3 corners."),
-                QuizQuestion(category: .maths, grade: .kg, prompt: "Which number is the BIGGEST?", visualCue: "🎈", options: ["2", "9", "4", "6"], correctIndex: 1, explanation: "9 is greater than 2, 4, and 6.")
+                QuizQuestion(category: .maths, grade: .kg, prompt: "Which number comes right AFTER 5?", visualCue: "4️⃣ 5️⃣ ❓", options: ["4", "6", "7", "3"], correctIndex: 1, explanation: "Counting up: 4, 5, 6!"),
+                QuizQuestion(category: .maths, grade: .kg, prompt: "Which number comes right BEFORE 8?", visualCue: "❓ 8️⃣ 9️⃣", options: ["6", "7", "9", "10"], correctIndex: 1, explanation: "Counting down from 8: 7 comes right before 8!"),
+                QuizQuestion(category: .maths, grade: .kg, prompt: "Which shape has 3 sides?", visualCue: "🔺", options: ["Circle", "Square", "Triangle", "Star"], correctIndex: 2, explanation: "A triangle always has 3 sides and 3 corners.")
             ]
         case .class1:
             return [
+                QuizQuestion(category: .maths, grade: .class1, prompt: "What number comes right BEFORE 30?", visualCue: "❓ ⬅️ 30", options: ["28", "29", "31", "20"], correctIndex: 1, explanation: "29 comes right before 30."),
                 QuizQuestion(category: .maths, grade: .class1, prompt: "How many sides does a rectangle have?", visualCue: "▭", options: ["3", "4", "5", "6"], correctIndex: 1, explanation: "A rectangle has 4 sides and 4 corners."),
                 QuizQuestion(category: .maths, grade: .class1, prompt: "What number is 1 ten and 4 ones?", visualCue: "🔟", options: ["41", "14", "15", "4"], correctIndex: 1, explanation: "1 ten (10) + 4 ones (4) = 14.")
             ]
         case .class2:
             return [
-                QuizQuestion(category: .maths, grade: .class2, prompt: "How many minutes are in 1 hour?", visualCue: "⏰", options: ["30", "45", "60", "100"], correctIndex: 2, explanation: "1 full hour has 60 minutes."),
-                QuizQuestion(category: .maths, grade: .class2, prompt: "Which number is an EVEN number?", visualCue: "🔢", options: ["13", "27", "34", "41"], correctIndex: 2, explanation: "34 ends in 4, so it can be divided equally by 2.")
+                QuizQuestion(category: .maths, grade: .class2, prompt: "What number comes right AFTER 199?", visualCue: "199 ➡️ ❓", options: ["198", "200", "201", "190"], correctIndex: 1, explanation: "199 + 1 = 200!"),
+                QuizQuestion(category: .maths, grade: .class2, prompt: "How many minutes are in 1 hour?", visualCue: "⏰", options: ["30", "45", "60", "100"], correctIndex: 2, explanation: "1 full hour has 60 minutes.")
             ]
         case .class3:
             return [
@@ -236,54 +281,54 @@ enum QuestionBank {
         }
     }
 
-    // MARK: - Curated English
+    // MARK: - Curated English (Includes Vowels, Spellings, and Object-to-Spelling Matching)
 
     private static func curatedEnglish(for grade: GradeLevel) -> [QuizQuestion] {
         switch grade {
         case .kg:
             return [
-                QuizQuestion(category: .english, grade: .kg, prompt: "Which letter does 'Apple' start with?", visualCue: "🍎", options: ["A", "B", "C", "D"], correctIndex: 0, explanation: "A is for Apple!"),
-                QuizQuestion(category: .english, grade: .kg, prompt: "Which word rhymes with 'CAT'?", visualCue: "🐱", options: ["Dog", "Hat", "Sun", "Cup"], correctIndex: 1, explanation: "Cat and Hat both end with the '-at' sound!"),
-                QuizQuestion(category: .english, grade: .kg, prompt: "Which letter makes the 'Buh' sound for Ball?", visualCue: "⚽", options: ["P", "M", "B", "T"], correctIndex: 2, explanation: "B is for Ball!"),
-                QuizQuestion(category: .english, grade: .kg, prompt: "Which word rhymes with 'SUN'?", visualCue: "☀️", options: ["Fun", "Tree", "Ball", "Fish"], correctIndex: 0, explanation: "Sun and Fun rhyme together!"),
-                QuizQuestion(category: .english, grade: .kg, prompt: "Pick the vowel from these letters:", visualCue: "🔤", options: ["K", "E", "T", "R"], correctIndex: 1, explanation: "The vowels are A, E, I, O, U.")
+                QuizQuestion(category: .english, grade: .kg, prompt: "Pick the VOWEL from these letters:", visualCue: "🔤", options: ["K", "E", "T", "R"], correctIndex: 1, explanation: "The 5 vowels are A, E, I, O, U."),
+                QuizQuestion(category: .english, grade: .kg, prompt: "Fill the missing vowel: 'C _ T'", visualCue: "🐱", options: ["A", "E", "O", "U"], correctIndex: 0, explanation: "C-A-T spells CAT!"),
+                QuizQuestion(category: .english, grade: .kg, prompt: "Match the object to its correct spelling:", visualCue: "🍎", options: ["Apel", "Apple", "Aple", "Appl"], correctIndex: 1, explanation: "A-P-P-L-E spells Apple!"),
+                QuizQuestion(category: .english, grade: .kg, prompt: "Match the object to its correct spelling:", visualCue: "🚌", options: ["Bus", "Bas", "Buss", "Buz"], correctIndex: 0, explanation: "B-U-S spells Bus!"),
+                QuizQuestion(category: .english, grade: .kg, prompt: "Which word rhymes with 'CAT'?", visualCue: "🐱", options: ["Dog", "Hat", "Sun", "Cup"], correctIndex: 1, explanation: "Cat and Hat both end with the '-at' sound!")
             ]
         case .class1:
             return [
-                QuizQuestion(category: .english, grade: .class1, prompt: "What is the plural of 'Book'?", visualCue: "📖", options: ["Bookes", "Books", "Bookies", "Book"], correctIndex: 1, explanation: "Add -s to make more than one book: Books."),
-                QuizQuestion(category: .english, grade: .class1, prompt: "Choose the correct word: 'The dog ___ fast.'", visualCue: "🐶", options: ["run", "runs", "running", "blue"], correctIndex: 1, explanation: "For one dog, we say 'The dog runs fast.'"),
-                QuizQuestion(category: .english, grade: .class1, prompt: "What is the opposite of 'HOT'?", visualCue: "🔥", options: ["Warm", "Cold", "Bright", "Tall"], correctIndex: 1, explanation: "Cold is the opposite of hot."),
-                QuizQuestion(category: .english, grade: .class1, prompt: "Which word is spelled correctly?", visualCue: "✏️", options: ["Frend", "Friend", "Freind", "Frind"], correctIndex: 1, explanation: "F-R-I-E-N-D spells Friend!"),
-                QuizQuestion(category: .english, grade: .class1, prompt: "Choose 'a' or 'an': '___ elephant'", visualCue: "🐘", options: ["a", "an", "the two", "many"], correctIndex: 1, explanation: "Use 'an' before words starting with a vowel sound.")
+                QuizQuestion(category: .english, grade: .class1, prompt: "How many VOWELS are in the word 'BANANA'?", visualCue: "🍌", options: ["1", "2", "3", "4"], correctIndex: 2, explanation: "BANANA has three 'A's—all 3 are vowels!"),
+                QuizQuestion(category: .english, grade: .class1, prompt: "Match the object to its correct spelling:", visualCue: "🐘", options: ["Eliphant", "Elephant", "Elefant", "Elephent"], correctIndex: 1, explanation: "E-L-E-P-H-A-N-T spells Elephant!"),
+                QuizQuestion(category: .english, grade: .class1, prompt: "Which spelling is correct?", visualCue: "✏️", options: ["Frend", "Friend", "Freind", "Frind"], correctIndex: 1, explanation: "F-R-I-E-N-D spells Friend!"),
+                QuizQuestion(category: .english, grade: .class1, prompt: "Fill the missing vowel: 'F _ S H'", visualCue: "🐟", options: ["A", "E", "I", "O"], correctIndex: 2, explanation: "F-I-S-H spells FISH!"),
+                QuizQuestion(category: .english, grade: .class1, prompt: "Choose 'a' or 'an': '___ umbrella'", visualCue: "☂️", options: ["a", "an", "two", "many"], correctIndex: 1, explanation: "Use 'an' before words starting with a vowel sound (u).")
             ]
         case .class2:
             return [
+                QuizQuestion(category: .english, grade: .class2, prompt: "Match the object to its correct spelling:", visualCue: "🦋", options: ["Buterfly", "Butterfly", "Butterfli", "Buterflye"], correctIndex: 1, explanation: "B-U-T-T-E-R-F-L-Y spells Butterfly!"),
+                QuizQuestion(category: .english, grade: .class2, prompt: "Which word contains ALL 5 vowels (a, e, i, o, u)?", visualCue: "🔤", options: ["Education", "Mountain", "Rainbow", "School"], correctIndex: 0, explanation: "E-d-u-c-a-t-i-o-n has e, u, a, i, and o!"),
+                QuizQuestion(category: .english, grade: .class2, prompt: "Pick the correctly spelled word:", visualCue: "🌈", options: ["Rainbo", "Rainbow", "Ranbow", "Raynbow"], correctIndex: 1, explanation: "R-A-I-N-B-O-W spells Rainbow!"),
                 QuizQuestion(category: .english, grade: .class2, prompt: "Which word is a NOUN (a naming word)?", visualCue: "🏷️", options: ["Jump", "Happy", "School", "Quickly"], correctIndex: 2, explanation: "School is a place, so it is a noun."),
-                QuizQuestion(category: .english, grade: .class2, prompt: "Which word is a VERB (an action word)?", visualCue: "🏃", options: ["Table", "Dance", "Yellow", "Soft"], correctIndex: 1, explanation: "Dance shows an action, so it is a verb."),
-                QuizQuestion(category: .english, grade: .class2, prompt: "What is the opposite of 'BRAVE'?", visualCue: "🦁", options: ["Strong", "Timid", "Loud", "Kind"], correctIndex: 1, explanation: "Timid (shy or fearful) is the opposite of brave."),
-                QuizQuestion(category: .english, grade: .class2, prompt: "What is the past tense of 'GO'?", visualCue: "⏳", options: ["Goed", "Going", "Went", "Gone"], correctIndex: 2, explanation: "'Went' is the past tense of 'go'."),
-                QuizQuestion(category: .english, grade: .class2, prompt: "Which punctuation ends a question?", visualCue: "❓", options: [".", "!", "?", ","], correctIndex: 2, explanation: "A question always ends with a question mark (?).")
+                QuizQuestion(category: .english, grade: .class2, prompt: "What is the past tense of 'GO'?", visualCue: "⏳", options: ["Goed", "Going", "Went", "Gone"], correctIndex: 2, explanation: "'Went' is the past tense of 'go'.")
             ]
         case .class3:
             return [
-                QuizQuestion(category: .english, grade: .class3, prompt: "Which word is an ADJECTIVE in 'The fluffy cat slept'?", visualCue: "🐈", options: ["The", "Fluffy", "Cat", "Slept"], correctIndex: 1, explanation: "'Fluffy' describes the cat, making it an adjective."),
-                QuizQuestion(category: .english, grade: .class3, prompt: "Choose a synonym (similar word) for 'HAPPY':", visualCue: "😊", options: ["Angry", "Joyful", "Tired", "Slow"], correctIndex: 1, explanation: "Joyful means the same as happy."),
-                QuizQuestion(category: .english, grade: .class3, prompt: "Which word is a PRONOUN?", visualCue: "👤", options: ["They", "Mountain", "Sing", "Green"], correctIndex: 0, explanation: "'They' replaces a noun, so it is a pronoun."),
-                QuizQuestion(category: .english, grade: .class3, prompt: "Pick the correctly punctuated sentence:", visualCue: "✍️", options: ["where are you going.", "Where are you going?", "where are you going?", "Where are you going!"], correctIndex: 1, explanation: "Sentences start with a capital letter and questions end with '?'.")
+                QuizQuestion(category: .english, grade: .class3, prompt: "Match the object to its correct spelling:", visualCue: "🚲", options: ["Bicicle", "Bicycle", "Bycicle", "Bicycel"], correctIndex: 1, explanation: "B-I-C-Y-C-L-E spells Bicycle!"),
+                QuizQuestion(category: .english, grade: .class3, prompt: "Which word has two consecutive vowels ('ea')?", visualCue: "📖", options: ["Bread", "Table", "Clock", "Brush"], correctIndex: 0, explanation: "B-r-e-a-d has the vowels 'e' and 'a' together."),
+                QuizQuestion(category: .english, grade: .class3, prompt: "Pick the correctly spelled word:", visualCue: "🦁", options: ["Beautifull", "Beautiful", "Beutiful", "Beatiful"], correctIndex: 1, explanation: "B-E-A-U-T-I-F-U-L spells Beautiful!"),
+                QuizQuestion(category: .english, grade: .class3, prompt: "Choose a synonym (similar word) for 'HAPPY':", visualCue: "😊", options: ["Angry", "Joyful", "Tired", "Slow"], correctIndex: 1, explanation: "Joyful means the same as happy.")
             ]
         case .class4:
             return [
+                QuizQuestion(category: .english, grade: .class4, prompt: "Match the object to its correct spelling:", visualCue: "🔭", options: ["Teleskope", "Telescope", "Telascope", "Telescop"], correctIndex: 1, explanation: "T-E-L-E-S-C-O-P-E spells Telescope!"),
+                QuizQuestion(category: .english, grade: .class4, prompt: "Choose the correct spelling:", visualCue: "📅", options: ["Calender", "Calendar", "Calandar", "Callendar"], correctIndex: 1, explanation: "C-A-L-E-N-D-A-R ends with '-ar'."),
                 QuizQuestion(category: .english, grade: .class4, prompt: "What does the prefix 'UN-' mean in 'unhappy'?", visualCue: "🔤", options: ["Very", "Again", "Not", "Before"], correctIndex: 2, explanation: "'Un-' means 'not', so unhappy means not happy."),
-                QuizQuestion(category: .english, grade: .class4, prompt: "Identify the adverb: 'She spoke softly to the puppy.'", visualCue: "🗣️", options: ["She", "Spoke", "Softly", "Puppy"], correctIndex: 2, explanation: "'Softly' tells us how she spoke, so it is an adverb."),
-                QuizQuestion(category: .english, grade: .class4, prompt: "What does the idiom 'piece of cake' mean?", visualCue: "🍰", options: ["Very tasty", "Very easy", "Very expensive", "Very small"], correctIndex: 1, explanation: "'Piece of cake' means something is very easy to do."),
-                QuizQuestion(category: .english, grade: .class4, prompt: "Choose the correct homophone: 'I can ___ the birds singing.'", visualCue: "🐦", options: ["here", "hear", "hair", "hare"], correctIndex: 1, explanation: "'Hear' is what you do with your ears.")
+                QuizQuestion(category: .english, grade: .class4, prompt: "What does the idiom 'piece of cake' mean?", visualCue: "🍰", options: ["Very tasty", "Very easy", "Very expensive", "Very small"], correctIndex: 1, explanation: "'Piece of cake' means something is very easy to do.")
             ]
         case .class5:
             return [
+                QuizQuestion(category: .english, grade: .class5, prompt: "Match the object to its correct spelling:", visualCue: "🧭", options: ["Compas", "Compass", "Cumpass", "Compess"], correctIndex: 1, explanation: "C-O-M-P-A-S-S has a double 's' at the end."),
+                QuizQuestion(category: .english, grade: .class5, prompt: "Pick the correctly spelled word:", visualCue: "🏫", options: ["Enviroment", "Environment", "Environmant", "Enviranment"], correctIndex: 1, explanation: "E-N-V-I-R-O-N-M-E-N-T includes the silent 'n' before 'ment'."),
                 QuizQuestion(category: .english, grade: .class5, prompt: "Which word is an ANTONYM of 'GENEROUS'?", visualCue: "🎁", options: ["Kind", "Selfish", "Helpful", "Wealthy"], correctIndex: 1, explanation: "Selfish is the opposite of generous."),
-                QuizQuestion(category: .english, grade: .class5, prompt: "Complete the analogy: 'Book is to Read as Song is to ___'", visualCue: "🎵", options: ["Write", "Listen", "Dance", "Paper"], correctIndex: 1, explanation: "You read a book and listen to a song."),
-                QuizQuestion(category: .english, grade: .class5, prompt: "Which sentence uses a simile?", visualCue: "✨", options: ["The wind howled.", "He is as fast as a cheetah.", "Time is a thief.", "Rain fell all day."], correctIndex: 1, explanation: "A simile compares two things using 'as' or 'like'."),
-                QuizQuestion(category: .english, grade: .class5, prompt: "What does 'Benevolent' mean?", visualCue: "💛", options: ["Kind and caring", "Loud and noisy", "Dark and gloomy", "Quick and sharp"], correctIndex: 0, explanation: "Benevolent means well-meaning and kindly.")
+                QuizQuestion(category: .english, grade: .class5, prompt: "Which sentence uses a simile?", visualCue: "✨", options: ["The wind howled.", "He is as fast as a cheetah.", "Time is a thief.", "Rain fell all day."], correctIndex: 1, explanation: "A simile compares two things using 'as' or 'like'.")
             ]
         }
     }

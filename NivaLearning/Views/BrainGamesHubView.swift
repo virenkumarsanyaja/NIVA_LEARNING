@@ -9,13 +9,16 @@ struct BrainGamesHubView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Brain Boosters for \(progressStore.profile.selectedGrade.shortName)")
                         .font(.title2.bold())
-                    Text("9 fun games to sharpen memory, math speed, spatial logic, spelling & sequencing.")
+                    Text("10 fun games including 3D LEGO-style brick building, math speed, spelling & logic.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
                 .padding(.horizontal)
 
                 VStack(spacing: 14) {
+                    NavigationLink { LegoBuilderGameView() } label: {
+                        gameRow(emoji: "🧱", title: "3D Brick Builder", subtitle: "Snap & stack 3D LEGO-style bricks", colors: [.red, .orange])
+                    }
                     NavigationLink { SpeedMathsRocketGameView() } label: {
                         gameRow(emoji: "🚀", title: "Speed Maths Rocket", subtitle: "45s timed sums to launch your rocket", colors: [.orange, .pink])
                     }
