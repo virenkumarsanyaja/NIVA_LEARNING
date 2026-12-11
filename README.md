@@ -17,5 +17,5 @@ A SwiftUI kids learning app and brain-training game for **KG to Class 5** studen
 
 ## Opening in Xcode
 1. Pull or unzip the repository.
-2. Open `NivaLearning.xcodeproj` in **Xcode 15+** (targets **iOS 16.0+**).
+2. Open `NivaLearning.xcodeproj` in **Xcode 15+** (targets **iOS 27.0+**).
 3. Select your Simulator or iOS device and press **Run (`Cmd + R`)**.
