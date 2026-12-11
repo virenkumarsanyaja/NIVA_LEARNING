@@ -7,7 +7,7 @@ private struct ScrambleItem {
 }
 
 struct WordScrambleGameView: View {
-    @EnvironmentObject private var progressStore: ProgressStore
+    @Environment(ProgressStore.self) private var progressStore
     @Environment(\.dismiss) private var dismiss
 
     @State private var items: [ScrambleItem] = []
@@ -35,14 +35,14 @@ struct WordScrambleGameView: View {
 
                     Text("Word \(currentIndex + 1) of \(items.count)")
                         .font(.subheadline.bold())
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
 
                     Text(item.emoji)
                         .font(.system(size: 72))
 
                     Text("Hint: \(item.hint)")
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
 
                     // Answer slots
                     HStack(spacing: 8) {
@@ -74,7 +74,7 @@ struct WordScrambleGameView: View {
                                     .font(.title2.bold())
                                     .frame(width: 48, height: 54)
                                     .background(isUsed ? Color.gray.opacity(0.2) : Color.orange)
-                                    .foregroundColor(isUsed ? .clear : .white)
+                                    .foregroundStyle(isUsed ? .clear : .white)
                                     .clipShape(RoundedRectangle(cornerRadius: 14))
                             }
                             .disabled(isUsed)
@@ -85,7 +85,7 @@ struct WordScrambleGameView: View {
                     if let feedbackMessage {
                         Text(feedbackMessage)
                             .font(.headline)
-                            .foregroundColor(feedbackMessage.contains("Great") ? .green : .red)
+                            .foregroundStyle(feedbackMessage.contains("Great") ? .green : .red)
                     }
 
                     HStack(spacing: 16) {

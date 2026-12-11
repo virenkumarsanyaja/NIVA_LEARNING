@@ -1,20 +1,22 @@
 import Foundation
-import SwiftUI
+import Observation
 
-final class ProgressStore: ObservableObject {
-    @Published var profile: StudentProfile {
+@Observable
+@MainActor
+final class ProgressStore {
+    var profile: StudentProfile {
         didSet { saveProfile() }
     }
-    @Published var totalStars: Int {
+    var totalStars: Int {
         didSet { UserDefaults.standard.set(totalStars, forKey: Keys.totalStars) }
     }
-    @Published var sessionsCompleted: Int {
+    var sessionsCompleted: Int {
         didSet { UserDefaults.standard.set(sessionsCompleted, forKey: Keys.sessionsCompleted) }
     }
-    @Published var categoryStars: [String: Int] {
+    var categoryStars: [String: Int] {
         didSet { saveCategoryStars() }
     }
-    @Published var hasCompletedOnboarding: Bool {
+    var hasCompletedOnboarding: Bool {
         didSet { UserDefaults.standard.set(hasCompletedOnboarding, forKey: Keys.onboarding) }
     }
 
@@ -64,13 +66,13 @@ final class ProgressStore: ObservableObject {
     }
 
     private func saveProfile() {
-        if let data = try? JSONEncoder().encode(profile) {
+        if let data = try? JSONDecoder().encode(profile) {
             UserDefaults.standard.set(data, forKey: Keys.profile)
         }
     }
 
     private func saveCategoryStars() {
-        if let data = try? JSONEncoder().encode(categoryStars) {
+        if let data = try? JSONDecoder().encode(categoryStars) {
             UserDefaults.standard.set(data, forKey: Keys.categoryStars)
         }
     }

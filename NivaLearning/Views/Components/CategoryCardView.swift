@@ -19,11 +19,11 @@ struct CategoryCardView: View {
 
                     HStack(spacing: 4) {
                         Image(systemName: "star.fill")
-                            .foregroundColor(.yellow)
+                            .foregroundStyle(.yellow)
                             .font(.caption.bold())
                         Text("\(starsEarned)")
                             .font(.subheadline.bold())
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
@@ -35,11 +35,11 @@ struct CategoryCardView: View {
 
                 Text(category.rawValue)
                     .font(.title3.bold())
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
 
                 Text(category.subtitle)
                     .font(.caption)
-                    .foregroundColor(.white.opacity(0.9))
+                    .foregroundStyle(.white.opacity(0.9))
                     .lineLimit(2)
             }
             .padding(16)

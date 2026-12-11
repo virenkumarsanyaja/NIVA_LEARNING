@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct OnboardingView: View {
-    @EnvironmentObject private var progressStore: ProgressStore
+    @Environment(ProgressStore.self) private var progressStore
     @State private var name: String = ""
     @State private var selectedAvatar: String = "🦁"
     @State private var selectedGrade: GradeLevel = .kg
@@ -18,7 +18,7 @@ struct OnboardingView: View {
                             .multilineTextAlignment(.center)
                         Text("Learn Maths, English, EVS & play brain-sharpening games from KG to Class 5.")
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                     }
                     .padding(.top, 16)
@@ -81,7 +81,7 @@ struct OnboardingView: View {
                                         ? Color.blue
                                         : Color(.secondarySystemBackground)
                                     )
-                                    .foregroundColor(selectedGrade == grade ? .white : .primary)
+                                    .foregroundStyle(selectedGrade == grade ? .white : .primary)
                                     .clipShape(RoundedRectangle(cornerRadius: 14))
                                 }
                                 .buttonStyle(.plain)
@@ -98,14 +98,11 @@ struct OnboardingView: View {
                     } label: {
                         Text("Start Learning!")
                             .font(.headline)
-                            .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 16)
-                            .background(
-                                LinearGradient(colors: [.orange, .pink], startPoint: .leading, endPoint: .trailing)
-                            )
-                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .padding(.vertical, 10)
                     }
+                    .buttonStyle(.glassProminent)
+                    .tint(.pink)
                     .padding(.top, 8)
                 }
                 .padding(22)

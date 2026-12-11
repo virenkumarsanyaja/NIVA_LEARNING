@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @EnvironmentObject private var progressStore: ProgressStore
+    @Environment(ProgressStore.self) private var progressStore
 
     var body: some View {
         if progressStore.hasCompletedOnboarding {

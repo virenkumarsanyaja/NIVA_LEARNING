@@ -8,7 +8,7 @@ private struct MemoryCard: Identifiable {
 }
 
 struct MemoryMatchGameView: View {
-    @EnvironmentObject private var progressStore: ProgressStore
+    @Environment(ProgressStore.self) private var progressStore
     @Environment(\.dismiss) private var dismiss
 
     @State private var cards: [MemoryCard] = []
@@ -58,7 +58,7 @@ struct MemoryMatchGameView: View {
 
                 Text("Flip two cards to find matching pairs!")
                     .font(.subheadline)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.secondary)
 
                 LazyVGrid(columns: gridColumns, spacing: 12) {
                     ForEach(cards.indices, id: \.self) { index in
@@ -84,7 +84,7 @@ struct MemoryMatchGameView: View {
                                 } else {
                                     Image(systemName: "questionmark")
                                         .font(.title2.bold())
-                                        .foregroundColor(.white)
+                                        .foregroundStyle(.white)
                                 }
                             }
                             .frame(height: pairCount == 8 ? 82 : 98)
@@ -106,7 +106,7 @@ struct MemoryMatchGameView: View {
                         .padding(.horizontal, 20)
                         .padding(.vertical, 10)
                         .background(Color.purple.opacity(0.14))
-                        .foregroundColor(.purple)
+                        .foregroundStyle(.purple)
                         .clipShape(Capsule())
                 }
                 .padding(.bottom)

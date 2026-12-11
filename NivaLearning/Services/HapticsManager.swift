@@ -1,5 +1,6 @@
 import UIKit
 
+@MainActor
 enum HapticsManager {
     static func impact(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .medium, enabled: Bool = true) {
         guard enabled else { return }

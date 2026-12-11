@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct HomeView: View {
-    @EnvironmentObject private var progressStore: ProgressStore
+    @Environment(ProgressStore.self) private var progressStore
     @State private var showingProfileSheet = false
 
     private let columns = [
@@ -10,6 +10,8 @@ struct HomeView: View {
     ]
 
     var body: some View {
+        @Bindable var store = progressStore
+
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
@@ -18,35 +20,32 @@ struct HomeView: View {
                         Button {
                             showingProfileSheet = true
                         } label: {
-                            Text(progressStore.profile.avatarEmoji)
+                            Text(store.profile.avatarEmoji)
                                 .font(.system(size: 38))
                                 .frame(width: 60, height: 60)
-                                .background(Color.orange.opacity(0.16))
-                                .clipShape(Circle())
+                                .glassEffect(.regular.tint(.orange).interactive(), in: .circle)
                         }
                         .buttonStyle(.plain)
 
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("Hi, \(progressStore.profile.name)!")
+                            Text("Hi, \(store.profile.name)!")
                                 .font(.title2.bold())
-                            Text(progressStore.profile.selectedGrade.badgeTitle)
+                            Text(store.profile.selectedGrade.badgeTitle)
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(.secondary)
                         }
 
                         Spacer()
 
                         HStack(spacing: 6) {
                             Image(systemName: "star.fill")
-                                .foregroundColor(.yellow)
-                            Text("\(progressStore.totalStars)")
+                                .foregroundStyle(.yellow)
+                            Text("\(store.totalStars)")
                                 .font(.headline.bold())
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
-                        .background(Color(.secondarySystemGroupedBackground))
-                        .clipShape(Capsule())
-                        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+                        .glassEffect(.regular.interactive(), in: .capsule)
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
@@ -55,11 +54,11 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Choose Class")
                             .font(.subheadline.bold())
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                             .padding(.horizontal, 20)
 
-                        GradePickerBar(selectedGrade: $progressStore.profile.selectedGrade) { _ in
-                            HapticsManager.impact(.light, enabled: progressStore.profile.hapticsEnabled)
+                        GradePickerBar(selectedGrade: $store.profile.selectedGrade) { _ in
+                            HapticsManager.impact(.light, enabled: store.profile.hapticsEnabled)
                         }
                     }
 
@@ -76,7 +75,7 @@ struct HomeView: View {
                                 } label: {
                                     CategoryCardLabel(
                                         category: category,
-                                        starsEarned: progressStore.stars(for: category)
+                                        starsEarned: store.stars(for: category)
                                     )
                                 }
                                 .buttonStyle(.plain)
@@ -91,13 +90,13 @@ struct HomeView: View {
                             Text("💡 Kid's Brain Tip")
                                 .font(.headline)
                             Spacer()
-                            Text("Sessions: \(progressStore.sessionsCompleted)")
+                            Text("Sessions: \(store.sessionsCompleted)")
                                 .font(.caption.bold())
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(.secondary)
                         }
                         Text("Try 1 Maths quiz and 1 Brain Game every day to level up your memory and focus!")
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                     }
                     .padding(18)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -119,7 +118,6 @@ struct HomeView: View {
                         showingProfileSheet = true
                     } label: {
                         Image(systemName: "gearshape.fill")
-                            .foregroundColor(.secondary)
                     }
                 }
             }
@@ -157,11 +155,11 @@ private struct CategoryCardLabel: View {
 
                 HStack(spacing: 4) {
                     Image(systemName: "star.fill")
-                        .foregroundColor(.yellow)
+                        .foregroundStyle(.yellow)
                         .font(.caption.bold())
                     Text("\(starsEarned)")
                         .font(.subheadline.bold())
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                 }
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
@@ -173,11 +171,11 @@ private struct CategoryCardLabel: View {
 
             Text(category.rawValue)
                 .font(.title3.bold())
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
 
             Text(category.subtitle)
                 .font(.caption)
-                .foregroundColor(.white.opacity(0.9))
+                .foregroundStyle(.white.opacity(0.9))
                 .lineLimit(2)
         }
         .padding(16)
@@ -195,27 +193,29 @@ private struct CategoryCardLabel: View {
 }
 
 private struct ProfileSettingsSheet: View {
-    @EnvironmentObject private var progressStore: ProgressStore
+    @Environment(ProgressStore.self) private var progressStore
     @Environment(\.dismiss) private var dismiss
     @State private var showResetAlert = false
 
     var body: some View {
+        @Bindable var store = progressStore
+
         NavigationStack {
             Form {
                 Section("Student Profile") {
-                    TextField("Student Name", text: $progressStore.profile.name)
+                    TextField("Student Name", text: $store.profile.name)
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
                             ForEach(StudentProfile.availableAvatars, id: \.self) { avatar in
                                 Button {
-                                    progressStore.profile.avatarEmoji = avatar
+                                    store.profile.avatarEmoji = avatar
                                 } label: {
                                     Text(avatar)
                                         .font(.system(size: 30))
                                         .padding(8)
                                         .background(
-                                            progressStore.profile.avatarEmoji == avatar
+                                            store.profile.avatarEmoji == avatar
                                             ? Color.orange.opacity(0.25)
                                             : Color.clear
                                         )
@@ -227,7 +227,7 @@ private struct ProfileSettingsSheet: View {
                         .padding(.vertical, 4)
                     }
 
-                    Picker("Class", selection: $progressStore.profile.selectedGrade) {
+                    Picker("Class", selection: $store.profile.selectedGrade) {
                         ForEach(GradeLevel.allCases) { grade in
                             Text(grade.badgeTitle).tag(grade)
                         }
@@ -235,22 +235,22 @@ private struct ProfileSettingsSheet: View {
                 }
 
                 Section("Preferences") {
-                    Toggle("Voice Read-Aloud", isOn: $progressStore.profile.soundEnabled)
-                    Toggle("Haptic Feedback", isOn: $progressStore.profile.hapticsEnabled)
+                    Toggle("Voice Read-Aloud", isOn: $store.profile.soundEnabled)
+                    Toggle("Haptic Feedback", isOn: $store.profile.hapticsEnabled)
                 }
 
                 Section("Progress") {
                     HStack {
                         Text("Total Stars")
                         Spacer()
-                        Text("\(progressStore.totalStars) ⭐️")
-                            .foregroundColor(.secondary)
+                        Text("\(store.totalStars) ⭐️")
+                            .foregroundStyle(.secondary)
                     }
                     HStack {
                         Text("Sessions Completed")
                         Spacer()
-                        Text("\(progressStore.sessionsCompleted)")
-                            .foregroundColor(.secondary)
+                        Text("\(store.sessionsCompleted)")
+                            .foregroundStyle(.secondary)
                     }
                     Button("Reset All Progress", role: .destructive) {
                         showResetAlert = true
@@ -267,7 +267,7 @@ private struct ProfileSettingsSheet: View {
             .alert("Reset Progress?", isPresented: $showResetAlert) {
                 Button("Cancel", role: .cancel) {}
                 Button("Reset", role: .destructive) {
-                    progressStore.resetProgress()
+                    store.resetProgress()
                 }
             } message: {
                 Text("This will clear all earned stars and completed session counts.")

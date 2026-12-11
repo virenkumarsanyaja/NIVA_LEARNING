@@ -8,7 +8,7 @@ private struct OddOneItem {
 }
 
 struct OddOneOutGameView: View {
-    @EnvironmentObject private var progressStore: ProgressStore
+    @Environment(ProgressStore.self) private var progressStore
     @Environment(\.dismiss) private var dismiss
 
     @State private var rounds: [OddOneItem] = []
@@ -30,7 +30,7 @@ struct OddOneOutGameView: View {
 
                     Text("Round \(currentIndex + 1) of \(rounds.count)")
                         .font(.subheadline.bold())
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
 
                     Text(item.prompt)
                         .font(.title3.bold())
@@ -57,7 +57,7 @@ struct OddOneOutGameView: View {
                                     .padding(10)
                                     .frame(maxWidth: .infinity, minHeight: 88)
                                     .background(cardColor(isChosen: isChosen, isOdd: isOdd))
-                                    .foregroundColor(selectedIndex != nil && (isChosen || isOdd) ? .white : .primary)
+                                    .foregroundStyle(selectedIndex != nil && (isChosen || isOdd) ? .white : .primary)
                                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                             }
                             .buttonStyle(.plain)
@@ -68,7 +68,7 @@ struct OddOneOutGameView: View {
                     if selectedIndex != nil {
                         Text(item.reason)
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
 
@@ -84,7 +84,7 @@ struct OddOneOutGameView: View {
                         } label: {
                             Text(currentIndex + 1 < rounds.count ? "Next Round" : "See Results")
                                 .font(.headline)
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 14)
                                 .background(Color.teal)

@@ -1,7 +1,8 @@
 import AVFoundation
 import Foundation
 
-final class SpeechManager: ObservableObject {
+@MainActor
+final class SpeechManager {
     static let shared = SpeechManager()
     private let synthesizer = AVSpeechSynthesizer()
 

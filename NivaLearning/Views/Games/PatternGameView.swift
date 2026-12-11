@@ -8,7 +8,7 @@ private struct PatternPuzzle {
 }
 
 struct PatternGameView: View {
-    @EnvironmentObject private var progressStore: ProgressStore
+    @Environment(ProgressStore.self) private var progressStore
     @Environment(\.dismiss) private var dismiss
 
     @State private var puzzles: [PatternPuzzle] = []
@@ -30,7 +30,7 @@ struct PatternGameView: View {
 
                     Text("Puzzle \(currentIndex + 1) of \(puzzles.count)")
                         .font(.subheadline.bold())
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
 
                     Text("What comes next in the pattern?")
                         .font(.title3.bold())
@@ -71,7 +71,7 @@ struct PatternGameView: View {
                                     .font(.title2.bold())
                                     .frame(maxWidth: .infinity, minHeight: 74)
                                     .background(backgroundColor(isChosen: isChosen, isCorrect: isCorrect))
-                                    .foregroundColor(selectedOption != nil && (isChosen || isCorrect) ? .white : .primary)
+                                    .foregroundStyle(selectedOption != nil && (isChosen || isCorrect) ? .white : .primary)
                                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                             }
                             .buttonStyle(.plain)
@@ -82,7 +82,7 @@ struct PatternGameView: View {
                     if selectedOption != nil {
                         Text(puzzle.hint)
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
 
@@ -98,7 +98,7 @@ struct PatternGameView: View {
                         } label: {
                             Text(currentIndex + 1 < puzzles.count ? "Next Pattern" : "Finish")
                                 .font(.headline)
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 14)
                                 .background(Color.purple)

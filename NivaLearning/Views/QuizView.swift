@@ -2,7 +2,7 @@ import SwiftUI
 
 struct QuizView: View {
     let category: LearningCategory
-    @EnvironmentObject private var progressStore: ProgressStore
+    @Environment(ProgressStore.self) private var progressStore
     @Environment(\.dismiss) private var dismiss
 
     @State private var questions: [QuizQuestion] = []
@@ -23,14 +23,13 @@ struct QuizView: View {
                     HStack {
                         Text("\(progressStore.profile.selectedGrade.shortName) • \(category.rawValue)")
                             .font(.subheadline.bold())
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                         Spacer()
                         Text("Score: \(score)/\(questions.count)")
                             .font(.subheadline.bold())
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
-                            .background(Color.yellow.opacity(0.22))
-                            .clipShape(Capsule())
+                            .glassEffect(.regular.tint(.yellow), in: .capsule)
                     }
                     .padding(.horizontal)
 
@@ -43,19 +42,16 @@ struct QuizView: View {
                         HStack {
                             Text("Question \(currentIndex + 1) of \(questions.count)")
                                 .font(.caption.bold())
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(.secondary)
                             Spacer()
                             Button {
                                 SpeechManager.shared.speak(question.prompt, enabled: progressStore.profile.soundEnabled)
                             } label: {
                                 Label("Read", systemImage: "speaker.wave.2.fill")
                                     .font(.caption.bold())
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 6)
-                                    .background(Color.blue.opacity(0.12))
-                                    .foregroundColor(.blue)
-                                    .clipShape(Capsule())
                             }
+                            .buttonStyle(.glass)
+                            .tint(.blue)
                         }
 
                         if let visual = question.visualCue, !visual.isEmpty {
@@ -103,7 +99,7 @@ struct QuizView: View {
                                 .padding(.vertical, 16)
                                 .frame(maxWidth: .infinity)
                                 .background(optionBackground(isSelected: isSelected, isCorrect: isCorrect))
-                                .foregroundColor(selectedOptionIndex != nil && (isSelected || isCorrect) ? .white : .primary)
+                                .foregroundStyle(selectedOptionIndex != nil && (isSelected || isCorrect) ? .white : .primary)
                                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                             }
                             .buttonStyle(.plain)
@@ -116,7 +112,7 @@ struct QuizView: View {
                         VStack(spacing: 12) {
                             Text(question.explanation)
                                 .font(.subheadline)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(.secondary)
                                 .multilineTextAlignment(.center)
                                 .padding(.horizontal)
 
@@ -125,18 +121,11 @@ struct QuizView: View {
                             } label: {
                                 Text(currentIndex + 1 < questions.count ? "Next Question" : "Finish Quiz")
                                     .font(.headline)
-                                    .foregroundColor(.white)
                                     .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 15)
-                                    .background(
-                                        LinearGradient(
-                                            colors: category.gradientColors,
-                                            startPoint: .leading,
-                                            endPoint: .trailing
-                                        )
-                                    )
-                                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                    .padding(.vertical, 8)
                             }
+                            .buttonStyle(.glassProminent)
+                            .tint(category.gradientColors.first ?? .blue)
                             .padding(.horizontal)
                         }
                     }

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct BrainGamesHubView: View {
-    @EnvironmentObject private var progressStore: ProgressStore
+    @Environment(ProgressStore.self) private var progressStore
 
     var body: some View {
         ScrollView {
@@ -11,7 +11,7 @@ struct BrainGamesHubView: View {
                         .font(.title2.bold())
                     Text("Fun games designed to sharpen memory, logic, focus, and word skills.")
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                 }
                 .padding(.horizontal)
 
@@ -80,17 +80,17 @@ struct BrainGamesHubView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .font(.headline)
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 Text(subtitle)
                     .font(.caption)
-                    .foregroundColor(.white.opacity(0.9))
+                    .foregroundStyle(.white.opacity(0.9))
             }
 
             Spacer()
 
             Image(systemName: "chevron.right.circle.fill")
                 .font(.title2)
-                .foregroundColor(.white.opacity(0.85))
+                .foregroundStyle(.white.opacity(0.85))
         }
         .padding(16)
         .background(
